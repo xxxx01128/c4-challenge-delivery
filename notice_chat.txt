@@ -1,0 +1,5 @@
+【{{short_name}}】
+时间：{{time}}
+地点：{{place}}
+{{deadline}}｜{{signup}}
+有疑问找{{contact}}

@@ -1,0 +1,121 @@
+<!doctype html><html><head><meta charset='utf-8'><style>
+body{margin:0;background:#eef1f5;font-family:"Microsoft YaHei","PingFang SC",sans-serif;padding:28px 34px;color:#1f2430;}
+.wrap{width:1180px;margin:0 auto;}
+h1{font-size:26px;margin:0 0 4px;}
+.sub{color:#5b6475;font-size:14px;margin-bottom:20px;}
+.row{display:flex;gap:18px;align-items:flex-start;}
+.col{flex:1;}
+.card{background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(20,30,60,.08);padding:16px 18px;margin-bottom:16px;}
+.card h2{font-size:15px;margin:0 0 10px;color:#2b3a55;letter-spacing:.5px;}
+.term{background:#1b2230;color:#d8e2f0;border-radius:10px;padding:14px 16px;font-family:Consolas,monospace;font-size:13px;line-height:1.65;white-space:pre-wrap;}
+.green{color:#7fd88f;}.red{color:#ff8f8f;}.amber{color:#ffd479;}
+.doc{font-size:13.5px;line-height:1.9;white-space:pre-wrap;border-left:3px solid #4a7cf7;padding-left:14px;}
+.chat{background:#e9f0ff;border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.8;white-space:pre-wrap;}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;background:#e6ecf7;color:#3d5680;margin-left:6px;}
+</style></head><body>
+<div class="wrap">
+  <h1>campus-notice-kit · 校园通知工坊 <span class="tag">C4 demo</span></span></h1>
+  <div class="sub">输入一份要素 JSON → 8 项体检打分 → 输出正式通知 / 群聊短版 / 提醒时间线　｜　Python 3.13.18 · Windows · 无第三方依赖</div>
+  <div class="row">
+    <div class="col" style="flex:1.05">
+      <div class="card">
+        <h2>① 正常样例运行（退出码 0）</h2>
+        <div class="term">要素体检：100 分（8 项必填，缺 0 项，0 条提醒）
+  [OK] 通知标题（干什么事）
+  [OK] 落款单位（谁发的）
+  [OK] 接收对象（发给谁）
+  [OK] 活动时间（年月日+时分）
+  [OK] 活动地点
+  [OK] 参加要求（至少 1 条）
+  [OK] 报名方式（怎么报名）
+  [OK] 联系人（有事找谁）
+
+群聊短版字数：112（建议 ≤120）
+已生成：正式通知.md / 群聊短版.txt / 提醒时间线.md</div>
+      </div>
+      <div class="card">
+        <h2>② 写残的样例被拦下（退出码 2，只输出体检报告）</h2>
+        <div class="term">要素体检：57 分（8 项必填，缺 2 项，4 条提醒）
+  [OK] 通知标题（干什么事）
+  [OK] 落款单位（谁发的）
+  [缺] 接收对象（发给谁） — 缺这一项，收件人无法判断该做什么
+  [OK] 活动时间（年月日+时分）
+  [OK] 活动地点
+  [OK] 参加要求（至少 1 条）
+  [缺] 报名方式（怎么报名） — 缺这一项，收件人无法判断该做什么
+  [OK] 联系人（有事找谁）
+  [提醒] 时间点不合适 — 22:00 之后或 7:00 之前发活动，到场率通常很低
+  [提醒] 地点含糊 — 地点没定会让一半人来私聊问，能定就定下来
+  [提醒] 要求第1条缺动作 — 写成「请+动作」，例如「请携带学生证」
+  [提醒] 截止晚于活动 — 报名截止应早于活动开始
+
+有 2 项必填要素缺失，先补齐再渲染正式通知（已输出体检报告）。</div>
+      </div>
+      <div class="card">
+        <h2>③ 群聊短版（112 字，一屏读完）</h2>
+        <div class="chat">【第16社区寒假社会实践报名说明会】
+时间：2026年12月10日（周四）19:00
+地点：16号楼一层活动室
+截止 2026年12月8日（周二）20:00｜在社区群接龙表填写姓名+学号
+有疑问找社区组织委员 刘衡慧（微信见群公告）
+</div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <h2>④ 生成的正式通知（可直接贴群公告）</h2>
+        <div class="doc"># 关于组织第16社区寒假社会实践报名说明会的通知
+
+第16社区全体同学：
+
+为帮助大家顺利完成2026年寒假社会实践报名与实践报告提交，现将有关事项通知如下：
+
+一、时间
+2026年12月10日（周四）19:00
+
+二、地点
+16号楼一层活动室
+
+三、参加对象
+第16社区全体同学
+
+四、有关要求
+1. 请携带学生证或校园卡，现场签到
+2. 请提前10分钟到场，迟到者不安排答疑位
+3. 请带上自己已填好的实践单位信息表
+
+五、报名方式与截止
+在社区群接龙表填写姓名+学号，报名截止：2026年12月8日（周二）20:00。
+
+六、联系人
+社区组织委员 刘衡慧（微信见群公告）
+
+备注：场地限30人，按报名顺序安排。
+
+寰宇住宿书院第16社区自管会
+2026年12月1日
+</div>
+      </div>
+      <div class="card">
+        <h2>⑤ 提醒时间线（复制即发）</h2>
+        <div class="doc" style="border-left-color:#e5a13a;"># 提醒时间线 · 第16社区寒假社会实践报名说明会
+
+&gt; 依据「报名截止 2026年12月8日（周二）20:00」自动倒推，直接复制对应文案到群里即可。
+
+## T-3 天（2026年12月5日）
+【提醒】报名截止还有 3 天（2026年12月8日（周二）20:00）。请在社区群接龙表填写姓名+学号，有问题随时找我。
+
+## T-1 天（2026年12月7日）
+【明天截止】第16社区寒假社会实践报名说明会的报名截止明天 20:00 就截止。请在社区群接龙表填写姓名+学号，还没办的今天务必办完。
+
+## 当天 08:00（2026年12月8日）
+【今天截止】今日 20:00 报名截止，请在社区群接龙表填写姓名+学号。
+
+## 开始前 30 分钟（2026年12月10日（周四）18:30）
+【半小时后开始】第16社区寒假社会实践报名说明会在16号楼一层活动室开始，第16社区全体同学请提前到场。
+</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>
